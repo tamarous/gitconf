@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Git Configuration Help</title>
+    <style>
+        :root { --primary-color: #0366d6; --bg-color: #f6f8fa; --border-color: #e1e4e8; --text-color: #24292e; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; line-height: 1.6; color: var(--text-color); max-width: 900px; margin: 0 auto; padding: 20px; background-color: #fff; }
+        h1 { border-bottom: 1px solid var(--border-color); padding-bottom: 10px; }
+        h2 { margin-top: 30px; color: var(--primary-color); border-bottom: 1px solid #eaecef; padding-bottom: .3em; }
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; border: 1px solid var(--border-color); }
+        th, td { text-align: left; padding: 12px; border-bottom: 1px solid var(--border-color); }
+        th { background-color: var(--bg-color); font-weight: 600; }
+        code { background-color: rgba(27,31,35,0.05); padding: 2px 4px; border-radius: 3px; font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace; font-size: 85%; }
+        .desc { color: #586069; }
+        .default { color: #6a737d; font-size: 0.9em; }
+    </style>
+</head>
+<body>
+    <h1>Git Configuration Guide</h1>
+    <p>Complete reference for all settings available in GitConf.</p>
+    <h2>Identity</h2>
+    <table>
+        <tr><th>Key</th><th>Label</th><th>Description</th></tr>
+        <tr><td><code>user.name</code></td><td>Name</td><td data-default="" data-recommended=""><span class='desc'>Your name for commits</span></td></tr>
+        <tr><td><code>user.email</code></td><td>Email</td><td data-default="" data-recommended=""><span class='desc'>Your email for commits</span></td></tr>
+        <tr><td><code>user.signingkey</code></td><td>Signing Key</td><td data-default="" data-recommended=""><span class='desc'>GPG key ID for signing</span></td></tr>
+        <tr><td><code>commit.gpgsign</code></td><td>Auto Sign</td><td data-default="" data-recommended="true"><span class='desc'>Sign commits automatically</span></td></tr>
+        <tr><td><code>user.useConfigOnly</code></td><td>Use Config Only</td><td data-default="" data-recommended="true"><span class='desc'>Force using configured name/email</span></td></tr>
+        <tr><td><code>credential.helper</code></td><td>Credential Helper</td><td data-default="osxkeychain" data-recommended="osxkeychain"><span class='desc'>Helper to store credentials</span><br><span class='default' style='color: #28a745; font-weight: 600;'>Recommended: osxkeychain</span></td></tr>
+    </table>
+    <h2>Core</h2>
+    <table>
+        <tr><th>Key</th><th>Label</th><th>Description</th></tr>
+        <tr><td><code>init.defaultBranch</code></td><td>Default Branch</td><td data-default="master" data-recommended="main"><span class='desc'>Default branch name (e.g., main)</span><br><span class='default' style='color: #28a745; font-weight: 600;'>Recommended: master</span></td></tr>
+        <tr><td><code>init.templateDir</code></td><td>Template Dir</td><td data-default="" data-recommended=""><span class='desc'>Path to default templates</span></td></tr>
+        <tr><td><code>pull.rebase</code></td><td>Pull Rebase</td><td data-default="false" data-recommended="true"><span class='desc'>Rebase local commits on pull</span><br><span class='default' style='color: #28a745; font-weight: 600;'>Recommended: false</span></td></tr>
+        <tr><td><code>pull.ff</code></td><td>Pull Fast-Forward</td><td data-default="" data-recommended="only"><span class='desc'>Fast-forward behavior on pull</span></td></tr>
+        <tr><td><code>push.default</code></td><td>Push Default</td><td data-default="simple" data-recommended="simple"><span class='desc'>Default push behavior</span><br><span class='default' style='color: #28a745; font-weight: 600;'>Recommended: simple</span></td></tr>
+        <tr><td><code>push.autoSetupRemote</code></td><td>Auto Setup Remote</td><td data-default="" data-recommended="true"><span class='desc'>Auto set upstream on push</span></td></tr>
+        <tr><td><code>push.followTags</code></td><td>Push Follow Tags</td><td data-default="false" data-recommended="true"><span class='desc'>Push relevant tags automatically</span><br><span class='default' style='color: #28a745; font-weight: 600;'>Recommended: false</span></td></tr>
+        <tr><td><code>fetch.prune</code></td><td>Fetch Prune</td><td data-default="false" data-recommended="true"><span class='desc'>Remove deleted remote branches</span><br><span class='default' style='color: #28a745; font-weight: 600;'>Recommended: false</span></td></tr>
+        <tr><td><code>fetch.recurseSubmodules</code></td><td>Fetch Submodules</td><td data-default="on-demand" data-recommended="on-demand"><span class='desc'>Recursively fetch submodules</span><br><span class='default' style='color: #28a745; font-weight: 600;'>Recommended: on-demand</span></td></tr>
+        <tr><td><code>fetch.all</code></td><td>Fetch All</td><td data-default="false" data-recommended="false"><span class='desc'>Fetch from all remotes by default</span><br><span class='default' style='color: #28a745; font-weight: 600;'>Recommended: false</span></td></tr>
+        <tr><td><code>core.editor</code></td><td>Editor</td><td data-default="" data-recommended=""><span class='desc'>Default editor (e.g., vim, code --wait)</span></td></tr>
+        <tr><td><code>core.excludesfile</code></td><td>Global Ignore</td><td data-default="" data-recommended=""><span class='desc'>Path to global .gitignore</span></td></tr>
+        <tr><td><code>core.filemode</code></td><td>File Mode</td><td data-default="true" data-recommended="true"><span class='desc'>Trust executable bit</span><br><span class='default' style='color: #28a745; font-weight: 600;'>Recommended: true</span></td></tr>
+        <tr><td><code>core.quotepath</code></td><td>Quote Path</td><td data-default="true" data-recommended="false"><span class='desc'>Quote non-ASCII paths</span><br><span class='default' style='color: #28a745; font-weight: 600;'>Recommended: true</span></td></tr>
+        <tr><td><code>core.precomposeunicode</code></td><td>Precompose Unicode</td><td data-default="true" data-recommended="true"><span class='desc'>For macOS file paths</span><br><span class='default' style='color: #28a745; font-weight: 600;'>Recommended: true</span></td></tr>
+        <tr><td><code>core.askPass</code></td><td>AskPass</td><td data-default="" data-recommended=""><span class='desc'>Program for password prompt</span></td></tr>
+        <tr><td><code>core.safecrlf</code></td><td>Safe CRLF</td><td data-default="false" data-recommended="warn"><span class='desc'>Check CRLF conversion safety</span><br><span class='default' style='color: #28a745; font-weight: 600;'>Recommended: false</span></td></tr>
+        <tr><td><code>core.symlinks</code></td><td>Symlinks</td><td data-default="true" data-recommended="true"><span class='desc'>Support symbolic links</span><br><span class='default' style='color: #28a745; font-weight: 600;'>Recommended: true</span></td></tr>
+        <tr><td><code>advice.detachedHead</code></td><td>Adv. Detached Head</td><td data-default="true" data-recommended="true"><span class='desc'>Warn about detached HEAD</span><br><span class='default' style='color: #28a745; font-weight: 600;'>Recommended: true</span></td></tr>
+        <tr><td><code>advice.statusHints</code></td><td>Adv. Status Hints</td><td data-default="true" data-recommended="true"><span class='desc'>Show hints in status output</span><br><span class='default' style='color: #28a745; font-weight: 600;'>Recommended: true</span></td></tr>
+    </table>
+    <h2>Automation & Safety</h2>
+    <table>
+        <tr><th>Key</th><th>Label</th><th>Description</th></tr>
+        <tr><td><code>help.autocorrect</code></td><td>Autocorrect Delay</td><td data-default="0" data-recommended=""><span class='desc'>Deciseconds to wait (e.g. 20)</span><br><span class='default' style='color: #28a745; font-weight: 600;'>Recommended: 0</span></td></tr>
+        <tr><td><code>clean.requireForce</code></td><td>Clean Require Force</td><td data-default="true" data-recommended=""><span class='desc'>Prevent git clean without -f</span><br><span class='default' style='color: #28a745; font-weight: 600;'>Recommended: true</span></td></tr>
+        <tr><td><code>apply.whitespace</code></td><td>Apply Whitespace</td><td data-default="warn" data-recommended=""><span class='desc'>Whitespace handling in git apply</span><br><span class='default' style='color: #28a745; font-weight: 600;'>Recommended: warn</span></td></tr>
+        <tr><td><code>tag.forceSignAnnotated</code></td><td>Sign Annotated Tags</td><td data-default="false" data-recommended=""><span class='desc'>Force signing annotated tags</span><br><span class='default' style='color: #28a745; font-weight: 600;'>Recommended: false</span></td></tr>
+        <tr><td><code>commit.status</code></td><td>Commit Status</td><td data-default="true" data-recommended=""><span class='desc'>Include status in commit message editor</span><br><span class='default' style='color: #28a745; font-weight: 600;'>Recommended: true</span></td></tr>
+        <tr><td><code>am.threeWay</code></td><td>AM Three-Way</td><td data-default="false" data-recommended=""><span class='desc'>Fall back to 3-way merge in git am</span><br><span class='default' style='color: #28a745; font-weight: 600;'>Recommended: false</span></td></tr>
+    </table>
+    <h2>Performance</h2>
+    <table>
+        <tr><th>Key</th><th>Label</th><th>Description</th></tr>
+        <tr><td><code>core.fsmonitor</code></td><td>FS Monitor</td><td data-default="false" data-recommended="true"><span class='desc'>Use OS file system monitor (huge speedup)</span><br><span class='default' style='color: #28a745; font-weight: 600;'>Recommended: false</span></td></tr>
+        <tr><td><code>core.preloadindex</code></td><td>Preload Index</td><td data-default="true" data-recommended="true"><span class='desc'>Parallel index preload</span><br><span class='default' style='color: #28a745; font-weight: 600;'>Recommended: true</span></td></tr>
+        <tr><td><code>core.untrackedCache</code></td><td>Untracked Cache</td><td data-default="false" data-recommended="true"><span class='desc'>Cache untracked files</span><br><span class='default' style='color: #28a745; font-weight: 600;'>Recommended: false</span></td></tr>
+        <tr><td><code>checkout.workers</code></td><td>Checkout Workers</td><td data-default="0" data-recommended="0"><span class='desc'>Parallel checkout workers (0 for auto)</span><br><span class='default' style='color: #28a745; font-weight: 600;'>Recommended: 0</span></td></tr>
+        <tr><td><code>grep.threads</code></td><td>Grep Threads</td><td data-default="0" data-recommended="0"><span class='desc'>Parallel grep threads (0 for auto)</span><br><span class='default' style='color: #28a745; font-weight: 600;'>Recommended: 0</span></td></tr>
+        <tr><td><code>fetch.parallel</code></td><td>Fetch Parallel</td><td data-default="0" data-recommended="0"><span class='desc'>Number of parallel fetch tasks (0 for auto)</span><br><span class='default' style='color: #28a745; font-weight: 600;'>Recommended: 0</span></td></tr>
+        <tr><td><code>feature.manyFiles</code></td><td>Many Files</td><td data-default="false" data-recommended=""><span class='desc'>Optimize for repos with many files</span><br><span class='default' style='color: #28a745; font-weight: 600;'>Recommended: false</span></td></tr>
+        <tr><td><code>core.compression</code></td><td>Compression</td><td data-default="" data-recommended=""><span class='desc'>Compression level (-1 to 9)</span></td></tr>
+        <tr><td><code>core.bigFileThreshold</code></td><td>Big File Threshold</td><td data-default="512m" data-recommended="512m"><span class='desc'>Max size for delta compression</span><br><span class='default' style='color: #28a745; font-weight: 600;'>Recommended: 512m</span></td></tr>
+        <tr><td><code>gc.auto</code></td><td>GC Auto</td><td data-default="6700" data-recommended="6700"><span class='desc'>Auto GC threshold (0 to disable)</span><br><span class='default' style='color: #28a745; font-weight: 600;'>Recommended: 6700</span></td></tr>
+        <tr><td><code>pack.threads</code></td><td>Pack Threads</td><td data-default="0" data-recommended="0"><span class='desc'>Threads for packing (0 for auto)</span><br><span class='default' style='color: #28a745; font-weight: 600;'>Recommended: 0</span></td></tr>
+        <tr><td><code>pack.windowMemory</code></td><td>Pack Window Memory</td><td data-default="" data-recommended=""><span class='desc'>Memory limit per thread for packing</span></td></tr>
+    </table>
+    <h2>Rebase & Merge</h2>
+    <table>
+        <tr><th>Key</th><th>Label</th><th>Description</th></tr>
+        <tr><td><code>rebase.autoStash</code></td><td>Rebase AutoStash</td><td data-default="false" data-recommended="true"><span class='desc'>Stash changes before rebase</span><br><span class='default' style='color: #28a745; font-weight: 600;'>Recommended: false</span></td></tr>
+        <tr><td><code>rebase.autoSquash</code></td><td>Rebase AutoSquash</td><td data-default="false" data-recommended="true"><span class='desc'>Auto-squash fixup commits</span><br><span class='default' style='color: #28a745; font-weight: 600;'>Recommended: false</span></td></tr>
+        <tr><td><code>rebase.updateRefs</code></td><td>Rebase Update Refs</td><td data-default="false" data-recommended="true"><span class='desc'>Update stacked branches</span><br><span class='default' style='color: #28a745; font-weight: 600;'>Recommended: false</span></td></tr>
+        <tr><td><code>rebase.missingCommitsCheck</code></td><td>Missing Check</td><td data-default="" data-recommended="warn"><span class='desc'>Check for missing commits in rebase</span></td></tr>
+        <tr><td><code>merge.autoStash</code></td><td>Merge AutoStash</td><td data-default="false" data-recommended="true"><span class='desc'>Stash changes before merge</span><br><span class='default' style='color: #28a745; font-weight: 600;'>Recommended: false</span></td></tr>
+        <tr><td><code>merge.renormalize</code></td><td>Merge Renormalize</td><td data-default="false" data-recommended="false"><span class='desc'>Renormalize EOL during merge</span><br><span class='default' style='color: #28a745; font-weight: 600;'>Recommended: false</span></td></tr>
+        <tr><td><code>merge.tool</code></td><td>Merge Tool</td><td data-default="" data-recommended=""><span class='desc'>External merge tool</span></td></tr>
+        <tr><td><code>merge.conflictstyle</code></td><td>Conflict Style</td><td data-default="merge" data-recommended="zdiff3"><span class='desc'>Style of conflict markers</span><br><span class='default' style='color: #28a745; font-weight: 600;'>Recommended: merge</span></td></tr>
+        <tr><td><code>merge.ff</code></td><td>Merge Fast-Forward</td><td data-default="" data-recommended="only"><span class='desc'>Fast-forward merge behavior</span></td></tr>
+        <tr><td><code>merge.log</code></td><td>Merge Log</td><td data-default="false" data-recommended="false"><span class='desc'>Include log in merge commit</span><br><span class='default' style='color: #28a745; font-weight: 600;'>Recommended: false</span></td></tr>
+        <tr><td><code>merge.stat</code></td><td>Merge Stat</td><td data-default="true" data-recommended="true"><span class='desc'>Show diffstat at merge</span><br><span class='default' style='color: #28a745; font-weight: 600;'>Recommended: true</span></td></tr>
+        <tr><td><code>rerere.enabled</code></td><td>Rerere</td><td data-default="false" data-recommended="true"><span class='desc'>Reuse recorded resolution of conflicts</span><br><span class='default' style='color: #28a745; font-weight: 600;'>Recommended: false</span></td></tr>
+    </table>
+    <h2>Diff</h2>
+    <table>
+        <tr><th>Key</th><th>Label</th><th>Description</th></tr>
+        <tr><td><code>diff.algorithm</code></td><td>Diff Algorithm</td><td data-default="myers" data-recommended="histogram"><span class='desc'>Algorithm to generate diffs</span><br><span class='default' style='color: #28a745; font-weight: 600;'>Recommended: myers</span></td></tr>
+        <tr><td><code>diff.tool</code></td><td>Diff Tool</td><td data-default="" data-recommended=""><span class='desc'>External diff tool</span></td></tr>
+        <tr><td><code>diff.colorMoved</code></td><td>Color Moved</td><td data-default="" data-recommended="zebra"><span class='desc'>Highlight moved lines</span></td></tr>
+        <tr><td><code>diff.renames</code></td><td>Detect Renames</td><td data-default="true" data-recommended="true"><span class='desc'>Rename detection</span><br><span class='default' style='color: #28a745; font-weight: 600;'>Recommended: true</span></td></tr>
+        <tr><td><code>diff.mnemonicPrefix</code></td><td>Mnemonic Prefix</td><td data-default="" data-recommended=""><span class='desc'>Use i/w/c instead of a/b prefixes</span></td></tr>
+        <tr><td><code>diff.noprefix</code></td><td>No Prefix</td><td data-default="false" data-recommended="false"><span class='desc'>Remove a/b prefixes completely</span><br><span class='default' style='color: #28a745; font-weight: 600;'>Recommended: false</span></td></tr>
+        <tr><td><code>diff.context</code></td><td>Diff Context</td><td data-default="3" data-recommended="3"><span class='desc'>Lines of context (default 3)</span><br><span class='default' style='color: #28a745; font-weight: 600;'>Recommended: 3</span></td></tr>
+        <tr><td><code>diff.wordRegex</code></td><td>Word Regex</td><td data-default="" data-recommended=""><span class='desc'>Regex to define what a 'word' is</span></td></tr>
+        <tr><td><code>diff.wsErrorHighlight</code></td><td>WS Error Highlight</td><td data-default="" data-recommended=""><span class='desc'>Highlight whitespace errors</span></td></tr>
+        <tr><td><code>core.autocrlf</code></td><td>Auto CRLF</td><td data-default="false" data-recommended=""><span class='desc'>Line ending conversion</span><br><span class='default' style='color: #28a745; font-weight: 600;'>Recommended: false</span></td></tr>
+        <tr><td><code>core.ignorecase</code></td><td>Ignore Case</td><td data-default="" data-recommended=""><span class='desc'>Ignore case in filenames</span></td></tr>
+        <tr><td><code>commit.template</code></td><td>Commit Template</td><td data-default="" data-recommended=""><span class='desc'>Path to commit message template</span></td></tr>
+        <tr><td><code>commit.cleanup</code></td><td>Commit Cleanup</td><td data-default="strip" data-recommended=""><span class='desc'>Commit message cleanup mode</span><br><span class='default' style='color: #28a745; font-weight: 600;'>Recommended: strip</span></td></tr>
+        <tr><td><code>commit.verbose</code></td><td>Commit Verbose</td><td data-default="" data-recommended=""><span class='desc'>Show diff in commit message</span></td></tr>
+        <tr><td><code>blame.date</code></td><td>Blame Date</td><td data-default="" data-recommended=""><span class='desc'>Date format for git blame</span></td></tr>
+        <tr><td><code>blame.ignoreRevsFile</code></td><td>Ignore Revs File</td><td data-default="" data-recommended=""><span class='desc'>File containing revisions to ignore in blame</span></td></tr>
+    </table>
+    <h2>Submodules</h2>
+    <table>
+        <tr><th>Key</th><th>Label</th><th>Description</th></tr>
+        <tr><td><code>diff.submodule</code></td><td>Diff Submodule</td><td data-default="" data-recommended="log"><span class='desc'>Format of submodule diffs</span></td></tr>
+        <tr><td><code>status.submoduleSummary</code></td><td>Status Summary</td><td data-default="false" data-recommended="true"><span class='desc'>Show submodule summary in status</span><br><span class='default' style='color: #28a745; font-weight: 600;'>Recommended: false</span></td></tr>
+        <tr><td><code>submodule.recurse</code></td><td>Recurse</td><td data-default="false" data-recommended="true"><span class='desc'>Recurse into submodules for commands</span><br><span class='default' style='color: #28a745; font-weight: 600;'>Recommended: false</span></td></tr>
+    </table>
+    <h2>UI & Format</h2>
+    <table>
+        <tr><th>Key</th><th>Label</th><th>Description</th></tr>
+        <tr><td><code>color.ui</code></td><td>Color UI</td><td data-default="auto" data-recommended="auto"><span class='desc'>Enable colors in output</span><br><span class='default' style='color: #28a745; font-weight: 600;'>Recommended: auto</span></td></tr>
+        <tr><td><code>color.diff</code></td><td>Color Diff</td><td data-default="" data-recommended=""><span class='desc'>Enable colors in diffs</span></td></tr>
+        <tr><td><code>color.status</code></td><td>Color Status</td><td data-default="" data-recommended=""><span class='desc'>Enable colors in status</span></td></tr>
+        <tr><td><code>color.branch</code></td><td>Color Branch</td><td data-default="" data-recommended=""><span class='desc'>Enable colors in branch</span></td></tr>
+        <tr><td><code>core.pager</code></td><td>Pager</td><td data-default="" data-recommended=""><span class='desc'>Text viewer for output (e.g., less)</span></td></tr>
+        <tr><td><code>pager.branch</code></td><td>Page Branch</td><td data-default="true" data-recommended="true"><span class='desc'>Use pager for git branch</span><br><span class='default' style='color: #28a745; font-weight: 600;'>Recommended: true</span></td></tr>
+        <tr><td><code>pager.tag</code></td><td>Page Tag</td><td data-default="true" data-recommended="true"><span class='desc'>Use pager for git tag</span><br><span class='default' style='color: #28a745; font-weight: 600;'>Recommended: true</span></td></tr>
+        <tr><td><code>interactive.singleKey</code></td><td>Single Key</td><td data-default="false" data-recommended="false"><span class='desc'>No Enter key in interactive mode</span><br><span class='default' style='color: #28a745; font-weight: 600;'>Recommended: false</span></td></tr>
+        <tr><td><code>status.showUntrackedFiles</code></td><td>Show Untracked</td><td data-default="normal" data-recommended="normal"><span class='desc'>Show untracked files in status</span><br><span class='default' style='color: #28a745; font-weight: 600;'>Recommended: normal</span></td></tr>
+        <tr><td><code>status.short</code></td><td>Short Status</td><td data-default="" data-recommended=""><span class='desc'>Use short status format by default</span></td></tr>
+        <tr><td><code>status.branch</code></td><td>Status Branch</td><td data-default="" data-recommended=""><span class='desc'>Show branch info in status</span></td></tr>
+        <tr><td><code>status.relativePaths</code></td><td>Relative Paths</td><td data-default="false" data-recommended="true"><span class='desc'>Show paths relative to CWD</span><br><span class='default' style='color: #28a745; font-weight: 600;'>Recommended: false</span></td></tr>
+        <tr><td><code>branch.sort</code></td><td>Branch Sort</td><td data-default="" data-recommended="-committerdate"><span class='desc'>Sort key for branch (e.g. -committerdate)</span></td></tr>
+        <tr><td><code>tag.sort</code></td><td>Tag Sort</td><td data-default="" data-recommended="version:refname"><span class='desc'>Sort key for tag (e.g. version:refname)</span></td></tr>
+        <tr><td><code>grep.lineNumber</code></td><td>Grep Line Num</td><td data-default="false" data-recommended="true"><span class='desc'>Show line numbers in grep</span><br><span class='default' style='color: #28a745; font-weight: 600;'>Recommended: false</span></td></tr>
+        <tr><td><code>log.date</code></td><td>Log Date</td><td data-default="" data-recommended="iso"><span class='desc'>Default date format</span></td></tr>
+        <tr><td><code>log.abbrevCommit</code></td><td>Abbrev Commit</td><td data-default="" data-recommended="true"><span class='desc'>Show abbreviated commit hashes</span></td></tr>
+        <tr><td><code>log.showSignature</code></td><td>Show Signature</td><td data-default="" data-recommended="true"><span class='desc'>Validate signatures in log</span></td></tr>
+        <tr><td><code>column.ui</code></td><td>Column UI</td><td data-default="" data-recommended="auto"><span class='desc'>Column layout for lists</span></td></tr>
+    </table>
+    <h2>Network</h2>
+    <table>
+        <tr><th>Key</th><th>Label</th><th>Description</th></tr>
+        <tr><td><code>http.proxy</code></td><td>HTTP Proxy</td><td data-default="" data-recommended=""><span class='desc'>Proxy for HTTP requests</span></td></tr>
+        <tr><td><code>https.proxy</code></td><td>HTTPS Proxy</td><td data-default="" data-recommended=""><span class='desc'>Proxy for HTTPS requests</span></td></tr>
+        <tr><td><code>http.sslVerify</code></td><td>SSL Verify</td><td data-default="true" data-recommended="true"><span class='desc'>Verify SSL certificates</span><br><span class='default' style='color: #28a745; font-weight: 600;'>Recommended: true</span></td></tr>
+        <tr><td><code>http.postBuffer</code></td><td>Post Buffer</td><td data-default="1m" data-recommended="4m"><span class='desc'>Max HTTP POST buffer size</span><br><span class='default' style='color: #28a745; font-weight: 600;'>Recommended: 1m</span></td></tr>
+        <tr><td><code>http.lowSpeedLimit</code></td><td>Low Speed Limit</td><td data-default="" data-recommended="1000"><span class='desc'>Min bytes/sec before timeout</span></td></tr>
+        <tr><td><code>http.lowSpeedTime</code></td><td>Low Speed Time</td><td data-default="" data-recommended="30"><span class='desc'>Seconds for low speed limit</span></td></tr>
+        <tr><td><code>ssh.variant</code></td><td>SSH Variant</td><td data-default="" data-recommended=""><span class='desc'>SSH client variant</span></td></tr>
+    </table>
+    <h2>Aliases</h2>
+    <table>
+        <tr><th>Key</th><th>Label</th><th>Description</th></tr>
+        <tr><td><code>alias.co</code></td><td>co (checkout)</td><td data-default="" data-recommended=""><span class='desc'>Alias for checkout</span></td></tr>
+        <tr><td><code>alias.br</code></td><td>br (branch)</td><td data-default="" data-recommended=""><span class='desc'>Alias for branch</span></td></tr>
+        <tr><td><code>alias.ci</code></td><td>ci (commit)</td><td data-default="" data-recommended=""><span class='desc'>Alias for commit</span></td></tr>
+        <tr><td><code>alias.st</code></td><td>st (status)</td><td data-default="" data-recommended=""><span class='desc'>Alias for status</span></td></tr>
+        <tr><td><code>alias.s</code></td><td>s (status -s)</td><td data-default="" data-recommended=""><span class='desc'>Alias for short status</span></td></tr>
+        <tr><td><code>alias.l</code></td><td>l (log --oneline)</td><td data-default="" data-recommended=""><span class='desc'>Alias for one-line log</span></td></tr>
+        <tr><td><code>alias.unstage</code></td><td>unstage</td><td data-default="" data-recommended=""><span class='desc'>Alias for reset HEAD --</span></td></tr>
+        <tr><td><code>alias.last</code></td><td>last</td><td data-default="" data-recommended=""><span class='desc'>Alias for log -1 HEAD</span></td></tr>
+        <tr><td><code>alias.lg</code></td><td>lg (graph)</td><td data-default="" data-recommended=""><span class='desc'>Pretty graph log</span></td></tr>
+        <tr><td><code>alias.cp</code></td><td>cp (cherry-pick)</td><td data-default="" data-recommended=""><span class='desc'>Alias for cherry-pick</span></td></tr>
+        <tr><td><code>alias.cl</code></td><td>cl (clone)</td><td data-default="" data-recommended=""><span class='desc'>Alias for clone</span></td></tr>
+        <tr><td><code>alias.df</code></td><td>df (diff)</td><td data-default="" data-recommended=""><span class='desc'>Alias for diff</span></td></tr>
+        <tr><td><code>alias.dc</code></td><td>dc (diff --cached)</td><td data-default="" data-recommended=""><span class='desc'>Alias for diff --cached</span></td></tr>
+        <tr><td><code>alias.ls</code></td><td>ls (ls-files)</td><td data-default="" data-recommended=""><span class='desc'>Alias for ls-files</span></td></tr>
+        <tr><td><code>alias.ign</code></td><td>ign (ls-files -o)</td><td data-default="" data-recommended=""><span class='desc'>List ignored files</span></td></tr>
+        <tr><td><code>alias.amend</code></td><td>amend</td><td data-default="" data-recommended=""><span class='desc'>Alias for commit --amend --no-edit</span></td></tr>
+        <tr><td><code>alias.who</code></td><td>who</td><td data-default="" data-recommended=""><span class='desc'>Show shortlog -s -n</span></td></tr>
+        <tr><td><code>alias.undo</code></td><td>undo</td><td data-default="" data-recommended=""><span class='desc'>Alias for reset --soft HEAD^</span></td></tr>
+        <tr><td><code>alias.wipe</code></td><td>wipe</td><td data-default="" data-recommended=""><span class='desc'>Alias for reset --hard (DANGER)</span></td></tr>
+        <tr><td><code>alias.up</code></td><td>up</td><td data-default="" data-recommended=""><span class='desc'>Alias for pull --rebase</span></td></tr>
+        <tr><td><code>alias.save</code></td><td>save</td><td data-default="" data-recommended=""><span class='desc'>Alias for commit -am 'save'</span></td></tr>
+        <tr><td><code>alias.root</code></td><td>root</td><td data-default="" data-recommended=""><span class='desc'>Alias for rev-parse --show-toplevel</span></td></tr>
+    </table>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const rows = document.querySelectorAll('tr');
+            rows.forEach(row => {
+                const descCell = row.cells && row.cells[2];
+                if (!descCell) return;
+                const defVal = descCell.dataset.default || "";
+                const recVal = descCell.dataset.recommended || "";
+
+                const defaultSpan = row.querySelector('.default');
+                const descSpan = row.querySelector('.desc');
+
+                if (descSpan) {
+                    descSpan.textContent = descSpan.textContent.replace(/recommended/gi, '').trim();
+                }
+
+                if (recVal) {
+                    const labelCell = row.cells[1];
+                    if (labelCell) {
+                        const checkMark = document.createElement('span');
+                        checkMark.textContent = ' ✅';
+                        checkMark.className = 'recommend-icon';
+                        labelCell.appendChild(checkMark);
+                    }
+                }
+
+                if (defaultSpan) {
+                    if (recVal) {
+                        defaultSpan.innerHTML = `
+                            <div class="config-val">默认值：${defVal}</div>
+                            <div class="config-val">推荐值：${recVal}</div>
+                        `;
+                    } else {
+                        defaultSpan.innerHTML = `
+                            <div class="config-val">默认值：${defVal}</div>
+                        `;
+                    }
+                    defaultSpan.style.fontWeight = 'normal';
+                    defaultSpan.style.color = 'inherit';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
