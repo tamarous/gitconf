@@ -9,7 +9,7 @@ struct ContentView: View {
         VStack(spacing: 0) {
             // Header
             HStack {
-                Text("Git Global Settings")
+                Text("GitConf")
                     .font(.title2)
                     .fontWeight(.semibold)
                     .foregroundColor(.primary)
@@ -89,7 +89,7 @@ struct ContentView: View {
             // Footer
             HStack(alignment: .center) {
                 Button(action: {
-                    if let url = Bundle.main.url(forResource: "help", withExtension: "html") {
+                    if let url = Bundle.module.url(forResource: "help", withExtension: "html") {
                         NSWorkspace.shared.open(url)
                     }
                 }) {

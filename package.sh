@@ -4,6 +4,11 @@ APP_NAME="GitConf"
 APP_DIR=".build/artifacts/$APP_NAME.app"
 EXECUTABLE=".build/debug/$APP_NAME"
 
+# 生成图标
+echo "Generating Icons..."
+xcrun swiftc Scripts/IconGenerator.swift -o .build/icon_gen
+.build/icon_gen
+
 # 编译
 echo "Building..."
 xcrun swift build
@@ -17,35 +22,22 @@ fi
 echo "Creating App Bundle..."
 mkdir -p "$APP_DIR/Contents/MacOS"
 mkdir -p "$APP_DIR/Contents/Resources"
-cp help.html "$APP_DIR/Contents/Resources/"
+# cp help.html "$APP_DIR/Contents/Resources/"
 
 # 复制可执行文件
 cp "$EXECUTABLE" "$APP_DIR/Contents/MacOS/"
 
-# 创建 Info.plist
-cat > "$APP_DIR/Contents/Info.plist" <<EOF
-<?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-<plist version="1.0">
-<dict>
-    <key>CFBundleExecutable</key>
-    <string>$APP_NAME</string>
-    <key>CFBundleIdentifier</key>
-    <string>com.trae.$APP_NAME</string>
-    <key>CFBundleName</key>
-    <string>$APP_NAME</string>
-    <key>CFBundlePackageType</key>
-    <string>APPL</string>
-    <key>CFBundleShortVersionString</key>
-    <string>1.0</string>
-    <key>CFBundleVersion</key>
-    <string>1</string>
-    <key>LSMinimumSystemVersion</key>
-    <string>13.0</string>
-    <key>LSUIElement</key>
-    <true/>
-</dict>
-</plist>
-EOF
+# 复制资源 Bundle (如果存在)
+if [ -d ".build/debug/GitConf_GitConf.bundle" ]; then
+    cp -r ".build/debug/GitConf_GitConf.bundle" "$APP_DIR/Contents/Resources/"
+fi
+
+# 复制 AppIcon
+if [ -f "Sources/Resources/AppIcon.icns" ]; then
+    cp "Sources/Resources/AppIcon.icns" "$APP_DIR/Contents/Resources/"
+fi
+
+# 复制 Info.plist
+cp "Sources/Info.plist" "$APP_DIR/Contents/Info.plist"
 
 echo "Done! $APP_DIR created."

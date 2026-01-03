@@ -4,16 +4,30 @@ GitConf is a simple macOS app to view and edit your global Git settings with a c
 
 [中文文档 / Chinese README](./README_zh.md)
 
-## Quick Start
+## Build & Run
+
+### Prerequisites
+- macOS 13.0+
+- Swift 5.9+
+
+### Quick Build (Command Line)
+Run the package script to build the app bundle:
 ```bash
 ./package.sh
 ```
-This creates `GitConf.app`. Double‑click to run.
+The app will be created at `.build/artifacts/GitConf.app`.
 
-## How It Works
+### Development (Xcode)
+Simply open the project folder in Xcode:
+```bash
+xed .
+```
+Xcode will automatically recognize the SwiftPM package structure. You can build and run directly within Xcode.
+
+## Usage
 - Choose a category on the left and edit items on the right
 - Switches toggle boolean options; pickers show default labels; text fields save on Enter or blur
 - Click “Help” to open the local documentation: [help.html](./help.html)
 
 ## License
-See the repository’s license file. If unspecified, MIT/Apache‑2.0 are recommended.
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.

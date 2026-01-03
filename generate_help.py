@@ -2,7 +2,7 @@ import re
 
 def generate_help():
     swift_file = "Sources/GitConfigDefinitions.swift"
-    html_file = "help.html"
+    html_file = "Sources/Resources/help.html"
     recommended_map = {
         # Identity / Core defaults
         "init.defaultBranch": "main",
